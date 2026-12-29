@@ -1,0 +1,36 @@
+{
+  "name": "chesslab-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "npm run build && node --test --test-concurrency=1 dist/controllers/puzzlesController.test.js dist/services/gamesService.test.js dist/services/eloRating.test.js dist/models/puzzle.test.js dist/services/puzzleImportSelection.test.js dist/services/puzzleImportCheckpoint.test.js dist/services/puzzleImportCsv.test.js dist/services/dailyPuzzle.test.js dist/services/puzzleService.test.js dist/services/userProfileService.test.js dist/modules/multiplayer/abandonment.policy.test.js dist/modules/multiplayer/multiplayer.validation.test.js dist/modules/multiplayer/multiplayer.emulator.test.js dist/config/cors.socket.test.js dist/config/firebase.credentials.test.js dist/serverLifecycle.test.js",
+    "verify:firebase": "tsx src/scripts/verifyFirebase.ts",
+    "import:puzzles": "npm run build && node dist/scripts/importPuzzles.js",
+    "verify:puzzles": "tsx src/scripts/importPuzzles.ts --verify"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "firebase-admin": "^13.10.0",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^20.17.30",
+    "socket.io-client": "^4.8.4",
+    "tsx": "^4.19.4",
+    "typescript": "~5.8.3"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}

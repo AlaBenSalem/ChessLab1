@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dataset/lichess_db_puzzle.csv
+dataset/*.tmp
+dataset/.puzzle-import-checkpoint.json*
+coverage/
+.env
+.env.*
+!.env.example
+secrets/
+*service-account*.json
+*firebase-adminsdk*.json
+*credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx

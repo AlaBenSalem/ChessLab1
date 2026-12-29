@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ChessLab clients use the authenticated backend API for Firestore data.
+    // In particular, puzzle solutions must only be read by Firebase Admin.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
